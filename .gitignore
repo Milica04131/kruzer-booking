@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Local database
+instance/*.db
+instance/*.sqlite3
+
+# VS Code
+.vscode/
+
+# Local development files
+.github/modernize/.runtime/
