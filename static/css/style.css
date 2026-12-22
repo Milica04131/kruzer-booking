@@ -1153,3 +1153,414 @@ a {
         font-size: 21px;
     }
 }
+
+
+/* detalji krstarenja */
+
+.details-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 45px 25px 80px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #777;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 35px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+.details-heading {
+    margin-bottom: 30px;
+}
+
+.details-label {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.details-heading h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    color: var(--black);
+    margin: 0 0 10px;
+}
+
+.details-heading p,
+.section-heading p {
+    color: #777;
+    font-size: 15px;
+}
+
+.details-hero {
+    min-height: 260px;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #242424, #555044);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.details-hero::after {
+    content: "✦";
+    position: absolute;
+    right: 8%;
+    top: 15%;
+    font-size: 150px;
+    color: rgba(255,255,255,0.07);
+}
+
+.details-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.ship-tag {
+    display: inline-block;
+    color: #e1c48c;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.details-hero h2 {
+    font-size: 34px;
+    margin: 0 0 8px;
+}
+
+.details-hero p {
+    color: #ddd;
+    margin: 0;
+}
+
+.details-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 25px 0 65px;
+}
+
+.details-info-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.info-icon {
+    font-size: 24px;
+    color: var(--gold);
+}
+
+.info-label {
+    color: #888;
+    font-size: 13px;
+}
+
+.details-info-card strong {
+    font-size: 17px;
+    color: var(--black);
+}
+
+.ship-overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 65px;
+}
+
+.ship-overview h2,
+.section-heading h2 {
+    font-size: 27px;
+    color: var(--black);
+    margin: 0 0 14px;
+}
+
+.ship-overview p {
+    color: #777;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0;
+}
+
+.ship-stat {
+    min-width: 150px;
+    text-align: center;
+    padding: 20px;
+    border-left: 1px solid var(--border);
+}
+
+.ship-stat strong {
+    display: block;
+    font-size: 38px;
+    color: var(--gold);
+}
+
+.ship-stat span {
+    color: #777;
+    font-size: 13px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.cabins-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.cabin-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.cabin-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+}
+
+.cabin-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f0e6;
+    color: var(--gold);
+    border-radius: 9px;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.cabin-card h3 {
+    color: var(--black);
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.cabin-status {
+    color: #777;
+    font-size: 13px;
+    margin: 0;
+}
+
+.empty-cabins {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    color: #777;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .details-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cabins-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ship-overview {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 550px) {
+    .details-page {
+        padding: 30px 16px 55px;
+    }
+
+    .details-hero {
+        min-height: 210px;
+        padding: 25px;
+    }
+
+    .details-hero h2 {
+        font-size: 27px;
+    }
+
+    .details-info-grid {
+        gap: 10px;
+    }
+
+    .details-info-card {
+        padding: 17px;
+    }
+
+    .details-info-card strong {
+        font-size: 15px;
+    }
+
+    .ship-overview {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .ship-stat {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        width: 100%;
+        padding-top: 20px;
+    }
+
+    .cabins-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* IZBOR KABINE */
+
+.kabins-section {
+    margin-top: 60px;
+}
+
+.kabins-section .section-heading {
+    margin-bottom: 25px;
+}
+
+.kabins-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cabin-option {
+    display: block;
+    cursor: pointer;
+}
+
+.cabin-option input {
+    display: none;
+}
+
+.cabin-card {
+    height: 100%;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #E7E4DD;
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+
+.cabin-option:not(.cabin-unavailable):hover .cabin-card {
+    border-color: #B18A43;
+    transform: translateY(-3px);
+}
+
+.cabin-option input:checked + .cabin-card {
+    border: 2px solid #B18A43;
+    background: #FBF9F4;
+}
+
+.cabin-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.cabin-number {
+    font-size: 13px;
+    font-weight: 700;
+    color: #171717;
+}
+
+.cabin-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.cabin-status.available {
+    color: #34734B;
+    background: #EAF4EC;
+}
+
+.cabin-status.unavailable {
+    color: #A33E3E;
+    background: #F8EAEA;
+}
+
+.cabin-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: #171717;
+}
+
+.cabin-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #777;
+}
+
+.cabin-unavailable {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.booking-button {
+    margin-top: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+.booking-login-message {
+    margin-top: 25px;
+    color: #555;
+}
+
+.booking-login-message a {
+    color: #B18A43;
+    font-weight: 700;
+}
+
+@media (max-width: 800px) {
+    .kabins-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .kabins-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cabin-card {
+        padding: 20px;
+    }
+
+    .booking-button {
+        width: 100%;
+    }
+}

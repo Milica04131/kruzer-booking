@@ -44,6 +44,7 @@ class KruzerKabina(db.Model):
     __tablename__ = "kruzer_kabina"
     id_kruzera = db.Column(db.Integer, db.ForeignKey("kruzer.id_kruzera"), primary_key = True)
     id_kabine = db.Column(db.Integer, db.ForeignKey("kabina.id_kabine"), primary_key = True)
+    broj_kabine = db.Column(db.Integer, nullable = False, default = 0)
 
 # rezervacija
 class Rezervacija(db.Model):

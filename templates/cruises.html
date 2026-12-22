@@ -127,8 +127,8 @@
                         </div>
 
                         <a href="{{ url_for('cruise_details', id_rute=ruta.id_rute, id_kruzera=kruzer.id_kruzera) }}"
-                           class="btn cruise-details-button">
-                            Pogledaj detalje <span>→</span>
+                        class="btn cruise-details-button">
+                            Rezerviši <span>→</span>
                         </a>
 
                     </div>
@@ -143,15 +143,28 @@
 
         <div class="no-cruises">
             <div class="no-cruises-icon">✦</div>
+
             <h3>Trenutno nema pronađenih krstarenja</h3>
+
             <p>
-                Pokušajte sa drugim kriterijumima pretrage
-                ili pogledajte sva dostupna putovanja.
+                {% if destination or date_from or date_to %}
+                    Nismo pronašli putovanja koja odgovaraju unetim kriterijumima.
+                    Pokušajte ponovo sa drugačijom pretragom.
+                {% else %}
+                    Ponuda krstarenja će uskoro biti dostupna.
+                    Vratite se kasnije i pronađite svoje sledeće putovanje.
+                {% endif %}
             </p>
 
-            <a href="{{ url_for('cruises') }}" class="btn">
-                Prikaži sva krstarenja →
-            </a>
+            {% if destination or date_from or date_to %}
+                <a href="{{ url_for('cruises') }}" class="btn">
+                    Poništi pretragu →
+                </a>
+            {% else %}
+                <a href="{{ url_for('index') }}" class="btn">
+                    Nazad na početnu →
+                </a>
+            {% endif %}
         </div>
 
     {% endif %}

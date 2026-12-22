@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="details-page">
+
+    <a href="{{ url_for('cruises') }}" class="back-link">
+        ← Nazad na krstarenja
+    </a>
+
+    <div class="details-heading">
+        <span class="details-label">DETALJI PUTOVANJA</span>
+        <h1>{{ ruta.naziv_rute }}</h1>
+        <p>Otkrijte sve informacije o svom sledećem putovanju.</p>
+    </div>
+
+    <div class="details-hero">
+        <div class="details-hero-content">
+            <span class="ship-tag">KRUZER BOOKING</span>
+            <h2>{{ kruzer.naziv_kruzera }}</h2>
+            <p>Vaše sledeće putovanje počinje ovde.</p>
+        </div>
+    </div>
+
+    <div class="details-info-grid">
+
+        <div class="details-info-card">
+            <span class="info-icon">⌖</span>
+            <span class="info-label">Polazak</span>
+            <strong>{{ ruta.datum_pocetka.strftime('%d.%m.%Y.') }}</strong>
+        </div>
+
+        <div class="details-info-card">
+            <span class="info-icon">⚓</span>
+            <span class="info-label">Povratak</span>
+            <strong>{{ ruta.datum_zavrsetka.strftime('%d.%m.%Y.') }}</strong>
+        </div>
+
+        <div class="details-info-card">
+            <span class="info-icon">◷</span>
+            <span class="info-label">Trajanje</span>
+            <strong>{{ trajanje }} dana</strong>
+        </div>
+
+        <div class="details-info-card">
+            <span class="info-icon">♧</span>
+            <span class="info-label">Kapacitet</span>
+            <strong>{{ kruzer.kapacitet }} putnika</strong>
+        </div>
+
+    </div>
+
+    <section class="ship-overview">
+        <div>
+            <span class="details-label">O KRUZERU</span>
+            <h2>Upoznajte svoj kruzer</h2>
+            <p>
+                Putovanje se realizuje kruzerom
+                <strong>{{ kruzer.naziv_kruzera }}</strong>,
+                kapaciteta {{ kruzer.kapacitet }} putnika.
+                Na raspolaganju je ukupno
+                {{ kruzer.broj_kabina }} kabina.
+            </p>
+        </div>
+
+        <div class="ship-stat">
+            <strong>{{ kruzer.broj_kabina }}</strong>
+            <span>Ukupan broj kabina</span>
+        </div>
+    </section>
+
+    <section class="kabins-section">
+
+        <div class="section-heading">
+            <span class="section-label">IZABERITE SMEŠTAJ</span>
+            <h2>Dostupne kabine</h2>
+            <p>Izaberite kabinu koja najviše odgovara vašim željama.</p>
+        </div>
+
+        <form method="POST" class="booking-form">
+
+            <div class="kabins-grid">
+
+                {% for veza, kabina in kabine %}
+
+                    <label class="cabin-option
+                        {% if veza.id_kabine in zauzete_kabine %}cabin-unavailable{% endif %}">
+
+                        <input
+                            type="radio"
+                            name="id_kabine"
+                            value="{{ kabina.id_kabine }}"
+                            {% if veza.id_kabine in zauzete_kabine %}disabled{% endif %}
+                            required
+                        >
+
+                        <div class="cabin-card">
+
+                            <div class="cabin-card-top">
+                                <span class="cabin-number">
+                                    Kabina {{ veza.broj_kabine }}
+                                </span>
+
+                                {% if veza.id_kabine in zauzete_kabine %}
+                                    <span class="cabin-status unavailable">
+                                        Zauzeta
+                                    </span>
+                                {% else %}
+                                    <span class="cabin-status available">
+                                        Slobodna
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <h3>{{ kabina.tip_kabine }}</h3>
+
+                            <p>
+                                {% if kabina.tip_kabine == "Unutrašnja" %}
+                                    Udobna kabina bez prozora.
+                                {% elif kabina.tip_kabine == "Sa pogledom na more" %}
+                                    Kabina sa pogledom na more.
+                                {% elif kabina.tip_kabine == "Balkon" %}
+                                    Kabina sa privatnim balkonom.
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+                    </label>
+
+                {% endfor %}
+
+            </div>
+
+            {% if session.get("putnik_id") %}
+
+                <button type="submit" class="btn booking-button">
+                    Potvrdi rezervaciju <span>→</span>
+                </button>
+
+            {% else %}
+
+                <p class="booking-login-message">
+                    Da biste rezervisali kabinu, prvo se
+                    <a href="{{ url_for('login') }}">prijavite</a>
+                    na svoj nalog.
+                </p>
+
+            {% endif %}
+
+        </form>
+
+    </section>
+
+</section>
+
+{% endblock %}

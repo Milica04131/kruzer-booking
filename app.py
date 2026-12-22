@@ -191,9 +191,100 @@ def profile():
     return render_template("profile.html", putnik = putnik, rezervacije = rezervacije)
 
 # rute 
-@app.route("/cruise-details/<int:id_rute>/<int:id_kruzera>")
+@app.route("/cruise-details/<int:id_rute>/<int:id_kruzera>", methods = ["GET", "POST"])
 def cruise_details(id_rute, id_kruzera):
-    return "Detalji krstarenja uskoro!"
+    # trazimo kruzer i rutu
+    krstarenje = (db.session.query(Ruta, Kruzer)
+                  .join(KruzerRuta, Kruzer.id_kruzera == KruzerRuta.id_kruzera)
+                  .join(Ruta, Ruta.id_rute == KruzerRuta.id_rute)
+                  .filter(Kruzer.id_kruzera == id_kruzera, Ruta.id_rute == id_rute)
+                  .first())
+
+    # da li postoji
+    if not krstarenje:
+        flash("Traženo krstarenje nije pronađeno.", "error")
+        return redirect(url_for("cruises"))
+
+    # razdvajamo dobijene podatke
+    ruta, kruzer = krstarenje
+
+    # obrada rezervacije
+    if request.method == "POST":
+        # da li je korisnik prijavljen
+        if "putnik_id" not in session:
+            flash("Prijavite se da biste rezervisali krstarenje.", "error")
+            return redirect(url_for("login"))
+
+        # trazimo kabinu
+        id_kabine = request.form.get("id_kabine", type = int)
+        if not id_kabine:
+            flash("Odaberite kabinu.", "error")
+            return redirect(url_for("cruise_details", id_rute = id_rute, id_kruzera = id_kruzera))
+
+        # provera da li kabina pripada kruzeru
+        veza_kabine = KruzerKabina.query.filter_by(id_kruzera = id_kruzera, id_kabine = id_kabine).first()
+        if not veza_kabine:
+            flash("Odabrana kabina nije dostupna za odabrani kruzer.", "error")
+            return redirect(url_for("cruise_details", id_rute = id_rute, id_kruzera = id_kruzera))
+
+        # provera da li je kabina slobodna
+        postojeca_rezervacija = Rezervacija.query.filter_by(id_kruzera = id_kruzera, id_rute = id_rute, id_kabine = id_kabine, status_rezervacije = "aktivna").first()
+        if postojeca_rezervacija:
+            flash("Odabrana kabina je već rezervisana.", "error")
+            return redirect(url_for("cruise_details", id_rute = id_rute, id_kruzera = id_kruzera))
+
+        # kreiranje rezervacije
+        nova_rezervacija = Rezervacija(
+            id_kruzera = id_kruzera,
+            id_rute = id_rute,
+            id_kabine = id_kabine,
+            status_rezervacije = "aktivna"
+        )
+
+        try: 
+            db.session.add(nova_rezervacija)
+            db.session.flush()
+
+            # povezivanje rezervacije sa putnikom
+            veza_putnik = PutnikRezervacija(
+                id_putnika = session["putnik_id"],
+                id_rezervacije = nova_rezervacija.id_rezervacije,
+                datum_rezervacije = date.today()
+            )
+            db.session.add(veza_putnik)
+            db.session.commit()
+
+            flash("Uspešno ste rezervisali krstarenje!", "success")
+            return redirect(url_for("profile"))
+
+        except Exception:
+            db.session.rollback()
+            flash("Došlo je do greške prilikom rezervacije. Pokušajte ponovo.", "error")
+            return redirect(url_for("cruise_details", id_rute = id_rute, id_kruzera = id_kruzera))
+
+    # trazimo kabine kruzera
+    kabine = (db.session.query(KruzerKabina, Kabina)
+            .join(Kabina, KruzerKabina.id_kabine == Kabina.id_kabine)
+            .filter(KruzerKabina.id_kruzera == id_kruzera)
+            .order_by(KruzerKabina.broj_kabine.asc())
+            .all())
+
+    # rezervisane kabine po rutama
+    zauzete_kabine = [rezervacija.id_kabine 
+                      for rezervacija in Rezervacija.query.filter_by(
+                          id_kruzera = id_kruzera, 
+                          id_rute = id_rute, 
+                          status_rezervacije = "aktivna").all()]
+
+    # racunamo trajanje krstarenja
+    trajanje = (ruta.datum_zavrsetka - ruta.datum_pocetka).days
+
+    return render_template("cruise_details.html", 
+                           kruzer = kruzer, 
+                           ruta = ruta, 
+                           kabine = kabine, 
+                           zauzete_kabine = zauzete_kabine,
+                           trajanje = trajanje)
 
 # odjava
 @app.route("/logout")
