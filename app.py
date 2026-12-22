@@ -188,7 +188,7 @@ def profile():
                    .order_by(PutnikRezervacija.datum_rezervacije.desc())
                    .all())
 
-    return render_template("profile.html", putnik = putnik, rezervacije = rezervacije)
+    return render_template("profile.html", putnik = putnik, rezervacije = rezervacije, today = date.today())
 
 # rute 
 @app.route("/cruise-details/<int:id_rute>/<int:id_kruzera>", methods = ["GET", "POST"])
@@ -285,6 +285,56 @@ def cruise_details(id_rute, id_kruzera):
                            kabine = kabine, 
                            zauzete_kabine = zauzete_kabine,
                            trajanje = trajanje)
+
+# otkazivanje rezervacije
+@app.route("/cancel-reservation/<int:id_rezervacije>", methods = ["POST"])
+def cancel_reservation(id_rezervacije):
+    # provera da li je korisnik prijavljen
+    if "putnik_id" not in session:
+        flash("Prijavite se da biste otkazali rezervaciju.", "error")
+        return redirect(url_for("login"))
+
+    # trazimo rezervaciju korisnika
+    rezervacija = (db.session.query(Rezervacija)
+                   .join(PutnikRezervacija, PutnikRezervacija.id_rezervacije == Rezervacija.id_rezervacije)
+                    .filter(Rezervacija.id_rezervacije == id_rezervacije, 
+                            PutnikRezervacija.id_putnika == session["putnik_id"])
+                    .first())
+
+    # provera da li postoji rezervacija
+    if not rezervacija:
+        flash("Rezervacija nije pronađena.", "error")
+        return redirect(url_for("profile"))
+
+    # provera da li je rezervacija vec otkazana
+    if rezervacija.status_rezervacije == "otkazana":
+        flash("Rezervacija je već otkazana.", "error")
+        return redirect(url_for("profile"))
+
+    # datum pocetka krstarenja
+    ruta = db.session.get(Ruta, rezervacija.id_rute)
+    if not ruta:
+        flash("Podaci nisu pronadjeni.", "error")
+        return redirect(url_for("profile"))
+
+    # dani do polaska
+    preostalo_dana = (ruta.datum_pocetka - date.today()).days
+
+    if preostalo_dana < 10:
+        flash("Rezervaciju nije moguće otkazati. Do polaska je ostalo 10 ili manje dana.", "error")
+        return redirect(url_for("profile"))
+
+    # menjamo status rezervacije
+    rezervacija.status_rezervacije = "otkazana"
+    try:
+        db.session.commit()
+        flash("Uspešno ste otkazali rezervaciju.", "success")
+
+    except Exception:
+        db.session.rollback()
+        flash("Došlo je do greške prilikom otkazivanja rezervacije. Pokušajte ponovo.", "error")
+
+    return redirect(url_for("profile"))
 
 # odjava
 @app.route("/logout")

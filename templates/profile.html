@@ -110,6 +110,38 @@
 
                             </div>
 
+                            <!-- OTKAZIVANJE REZERVACIJE -->
+                            {% if rezervacija.status_rezervacije == "aktivna" %}
+
+                                {% if (ruta.datum_pocetka - today).days > 10 %}
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('cancel_reservation', id_rezervacije=rezervacija.id_rezervacije) }}"
+                                        onsubmit="return confirm('Da li ste sigurni da želite da otkažete ovu rezervaciju?');"
+                                    >
+                                        <button type="submit" class="cancel-reservation-button">
+                                            Otkaži rezervaciju
+                                        </button>
+                                    </form>
+
+                                {% else %}
+
+                                    <p class="cancellation-notice">
+                                        Otkazivanje više nije dostupno.
+                                        Do polaska je ostalo 10 ili manje dana.
+                                    </p>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <p class="cancelled-notice">
+                                    Ova rezervacija je otkazana.
+                                </p>
+
+                            {% endif %}
+
                         </div>
 
                     {% endfor %}

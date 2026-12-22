@@ -1564,3 +1564,42 @@ a {
         width: 100%;
     }
 }
+
+
+/* OTKAZIVANJE REZERVACIJE */
+
+.cancel-reservation-button {
+    margin-top: 20px;
+    padding: 11px 20px;
+    background: transparent;
+    border: 1px solid #B94B4B;
+    border-radius: 6px;
+    color: #B94B4B;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cancel-reservation-button:hover {
+    background: #B94B4B;
+    color: #FFFFFF;
+}
+
+.cancellation-notice {
+    margin-top: 18px;
+    color: #999;
+    font-size: 13px;
+}
+
+.cancelled-notice {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 8px 13px;
+    background: #F8EAEA;
+    color: #A33E3E;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
