@@ -592,3 +592,36 @@ a {
         font-size: 26px;
     }
 }
+
+/* PORUKE FLASK APLIKACIJE */
+.flash-container {
+    max-width: 520px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+}
+
+.flash-message {
+    padding: 13px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.flash-message.success {
+    background: #e8f5e9;
+    color: #276738;
+    border: 1px solid #c8e6c9;
+}
+
+.flash-message.error {
+    background: #fff0ee;
+    color: #a33b30;
+    border: 1px solid #f2d0cb;
+}
+
+@media (max-width: 550px) {
+    .flash-container {
+        padding: 0 15px;
+    }
+}
