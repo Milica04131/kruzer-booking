@@ -4,7 +4,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from sqlalchemy.exc import IntegrityError
 from database import db
 from datetime import date
-from models import Putnik
+from models import Putnik, Rezervacija, Ruta, Kruzer, Kabina, PutnikRezervacija
 
 app = Flask(__name__)
 
@@ -31,10 +31,11 @@ with app.app_context():
 def index():
     return render_template("index.html")
 
+
 # krstarenje
 @app.route("/cruises")
 def cruises():
-    return "Stranica za prijavu uskoro!"
+    return "Stranica za kruzer"
 
 # login
 @app.route("/login", methods = ["GET", "POST"])
@@ -102,7 +103,7 @@ def register():
         lozinka_hash = generate_password_hash(lozinka)
 
         # kreiranje novog putnika
-        novi_putnik = putnik(
+        novi_putnik = Putnik(
             ime_i_prezime_putnika = ime_i_prezime,
             email = email,
             telefon = telefon if telefon else None,
@@ -125,15 +126,42 @@ def register():
 
     return render_template("register.html")
 
+
 # profil korisnika
 @app.route("/profile")
 def profile():
-    return "Stranica za prijavu uskoro!"
+    # provera da li je korisnik prijavljen
+    if "putnik_id" not in session:
+        flash("Prijavite se da biste pristupili profilu.", "error")
+        return redirect(url_for("login"))
+
+    # trazimo prijavljenog putnika
+    putnik = db.session.get(Putnik, session["putnik_id"])
+
+    if not putnik:
+        session.clear()
+        flash("Korisnik nije pronađen.", "error")
+        return redirect(url_for("login"))
+
+    # trazimo rezervacije korisnika
+    rezervacije = (db.session.query(Rezervacija, Ruta, Kruzer, Kabina, PutnikRezervacija)
+                   .join(PutnikRezervacija, PutnikRezervacija.id_rezervacije == Rezervacija.id_rezervacije)
+                   .join(Ruta, Rezervacija.id_rute == Ruta.id_rute)
+                   .join(Kruzer, Rezervacija.id_kruzera == Kruzer.id_kruzera)
+                   .join(Kabina, Rezervacija.id_kabine == Kabina.id_kabine)
+                   .filter(PutnikRezervacija.id_putnika == putnik.id_putnika)
+                   .order_by(PutnikRezervacija.datum_rezervacije.desc())
+                   .all())
+
+    return render_template("profile.html", putnik = putnik, rezervacije = rezervacije)
+ 
 
 # odjava
 @app.route("/logout")
 def logout():
-    return "Stranica za prijavu uskoro!"
+    session.clear()
+    flash("Uspešno ste se odjavili.", "success")
+    return redirect(url_for("login"))
 
 if __name__ == "__main__":
     app.run(debug = True)

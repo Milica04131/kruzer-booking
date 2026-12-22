@@ -625,3 +625,256 @@ a {
         padding: 0 15px;
     }
 }
+
+/* profil korisnika */
+
+.profile-section {
+    max-width: 1100px;
+    margin: 65px auto 0;
+    padding: 0 25px;
+}
+
+.profile-heading {
+    margin-bottom: 35px;
+}
+
+.profile-heading h1 {
+    font-size: 34px;
+    letter-spacing: -1.2px;
+    margin: 8px 0;
+}
+
+.profile-heading h1 span {
+    color: var(--gold);
+}
+
+.profile-heading p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.profile-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    min-width: 0;
+}
+
+.profile-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-card-heading h2 {
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f2e8;
+    color: var(--gold);
+    border-radius: 9px;
+    font-size: 20px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item span,
+.reservation-details span {
+    color: #888;
+    font-size: 12px;
+}
+
+.info-item strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.reservation-count {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f7f2e8;
+    color: var(--gold);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.reservations-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.reservation-item {
+    padding: 23px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.reservation-item:last-child {
+    border-bottom: none;
+}
+
+.reservation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.reservation-top h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.reservation-top > div > span {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.reservation-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #e8f5e9;
+    color: #276738;
+}
+
+.reservation-status.otkazana {
+    background: #fcebea;
+    color: #a33b30;
+}
+
+.reservation-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.reservation-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.reservation-details strong {
+    font-size: 13px;
+}
+
+.empty-reservations {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.empty-icon {
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.empty-reservations h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.empty-reservations p {
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.profile-bottom {
+    margin-top: 25px;
+    padding: 27px 30px;
+    background: #f0ede6;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.profile-bottom h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.profile-bottom p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.profile-bottom .btn {
+    flex-shrink: 0;
+}
+
+@media (max-width: 800px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .profile-section {
+        margin-top: 35px;
+        padding: 0 15px;
+    }
+
+    .profile-heading h1 {
+        font-size: 27px;
+    }
+
+    .profile-card {
+        padding: 21px 17px;
+    }
+
+    .profile-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 23px 20px;
+    }
+
+    .reservation-top {
+        flex-direction: column;
+    }
+
+    .reservation-details {
+        gap: 15px 10px;
+    }
+}

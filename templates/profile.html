@@ -1,0 +1,150 @@
+
+{% extends "base.html" %}
+
+{% block title %}Moj profil | Kruzer Booking{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+
+    <div class="profile-heading">
+        <span class="section-label">MOJ NALOG</span>
+        <h1>Dobro došli, <span>{{ putnik.ime_i_prezime_putnika.split()[0] }}</span></h1>
+        <p>Ovde možete pregledati svoje podatke i pratiti rezervacije.</p>
+    </div>
+
+    <div class="profile-grid">
+
+        <!-- PODACI O KORISNIKU -->
+        <div class="profile-card personal-card">
+
+            <div class="profile-card-heading">
+                <div>
+                    <span class="section-label">LIČNI PODACI</span>
+                    <h2>Informacije o nalogu</h2>
+                </div>
+                <div class="profile-icon">✦</div>
+            </div>
+
+            <div class="profile-info">
+
+                <div class="info-item">
+                    <span>Ime i prezime</span>
+                    <strong>{{ putnik.ime_i_prezime_putnika }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>E-mail adresa</span>
+                    <strong>{{ putnik.email }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Broj telefona</span>
+                    <strong>{{ putnik.telefon or "Nije unet" }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Datum registracije</span>
+                    <strong>{{ putnik.datum_registracije.strftime("%d.%m.%Y.") }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- REZERVACIJE -->
+        <div class="profile-card reservations-card">
+
+            <div class="profile-card-heading">
+                <div>
+                    <span class="section-label">MOJA PUTOVANJA</span>
+                    <h2>Moje rezervacije</h2>
+                </div>
+
+                <div class="reservation-count">
+                    {{ rezervacije|length }}
+                </div>
+            </div>
+
+            {% if rezervacije %}
+
+                <div class="reservations-list">
+
+                    {% for rezervacija, ruta, kruzer, kabina, veza in rezervacije %}
+
+                        <div class="reservation-item">
+
+                            <div class="reservation-top">
+                                <div>
+                                    <h3>{{ ruta.naziv_rute }}</h3>
+                                    <span>{{ kruzer.naziv_kruzera }}</span>
+                                </div>
+
+                                <span class="reservation-status
+                                    {{ rezervacija.status_rezervacije }}">
+                                    {{ rezervacija.status_rezervacije|capitalize }}
+                                </span>
+                            </div>
+
+                            <div class="reservation-details">
+
+                                <div>
+                                    <span>Polazak</span>
+                                    <strong>{{ ruta.datum_pocetka.strftime("%d.%m.%Y.") }}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Povratak</span>
+                                    <strong>{{ ruta.datum_zavrsetka.strftime("%d.%m.%Y.") }}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Kabina</span>
+                                    <strong>{{ kabina.tip_kabine }}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Rezervisano</span>
+                                    <strong>{{ veza.datum_rezervacije.strftime("%d.%m.%Y.") }}</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-reservations">
+                    <div class="empty-icon">✦</div>
+                    <h3>Još nemate rezervacija</h3>
+                    <p>Kada rezervišete svoje prvo krstarenje, ono će se pojaviti ovde.</p>
+
+                    <a href="{{ url_for('cruises') }}" class="btn">
+                        Istražite krstarenja →
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="profile-bottom">
+        <div>
+            <h3>Spremni za novo putovanje?</h3>
+            <p>Pronađite destinaciju koja će postati vaša sledeća uspomena.</p>
+        </div>
+
+        <a href="{{ url_for('cruises') }}" class="btn">
+            Pogledaj krstarenja →
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}
