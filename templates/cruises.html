@@ -1,0 +1,161 @@
+
+{% extends "base.html" %}
+
+{% block title %}Krstarenja | Kruzer Booking{% endblock %}
+
+{% block content %}
+
+<section class="cruises-section">
+
+    <div class="cruises-heading">
+        <span class="section-label">ISTRAŽITE SVET</span>
+        <h1>Pronađite svoje <span>idealno krstarenje.</span></h1>
+        <p>Otkrijte nove destinacije i izaberite putovanje koje odgovara vašim planovima.</p>
+    </div>
+
+    <!-- PRETRAGA -->
+    <div class="cruise-search-card">
+
+        <form action="{{ url_for('cruises') }}" method="GET" class="cruise-search-form">
+
+            <div class="form-group">
+                <label for="destination">Destinacija ili ruta</label>
+                <input
+                    type="text"
+                    id="destination"
+                    name="destination"
+                    placeholder="Unesite destinaciju"
+                    value="{{ destination }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="date_from">Polazak od</label>
+                <input
+                    type="date"
+                    id="date_from"
+                    name="date_from"
+                    value="{{ date_from }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="date_to">Polazak do</label>
+                <input
+                    type="date"
+                    id="date_to"
+                    name="date_to"
+                    value="{{ date_to }}"
+                >
+            </div>
+
+            <button type="submit" class="btn cruise-search-button">
+                Pretraži <span>→</span>
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- REZULTATI -->
+    <div class="cruises-results-heading">
+        <div>
+            <span class="section-label">PONUDA PUTOVANJA</span>
+            <h2>Dostupna krstarenja</h2>
+        </div>
+
+        <span class="results-count">
+            {{ krstarenja|length }} rezultata
+        </span>
+    </div>
+
+    {% if krstarenja %}
+
+        <div class="cruises-grid">
+
+            {% for kruzer, ruta in krstarenja %}
+
+                <article class="cruise-card">
+
+                    <!-- Fotografija / vizuelni prikaz broda -->
+                    <div class="cruise-image-placeholder">
+                        <span class="cruise-image-icon">✦</span>
+                        <span>KRUZER BOOKING</span>
+                    </div>
+
+                    <div class="cruise-card-content">
+
+                        <div class="cruise-card-top">
+                            <span class="cruise-label">KRSTARENJE</span>
+                            <span class="cruise-capacity">
+                                {{ kruzer.kapacitet }} putnika
+                            </span>
+                        </div>
+
+                        <h3>{{ ruta.naziv_rute }}</h3>
+
+                        <p class="cruise-ship-name">
+                            Brod: {{ kruzer.naziv_kruzera }}
+                        </p>
+
+                        <div class="cruise-divider"></div>
+
+                        <div class="cruise-info-grid">
+
+                            <div>
+                                <span>Polazak</span>
+                                <strong>{{ ruta.datum_pocetka.strftime("%d.%m.%Y.") }}</strong>
+                            </div>
+
+                            <div>
+                                <span>Povratak</span>
+                                <strong>{{ ruta.datum_zavrsetka.strftime("%d.%m.%Y.") }}</strong>
+                            </div>
+
+                            <div>
+                                <span>Trajanje</span>
+                                <strong>
+                                    {{ (ruta.datum_zavrsetka - ruta.datum_pocetka).days }} dana
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Broj kabina</span>
+                                <strong>{{ kruzer.broj_kabina }}</strong>
+                            </div>
+
+                        </div>
+
+                        <a href="{{ url_for('cruise_details', id_rute=ruta.id_rute, id_kruzera=kruzer.id_kruzera) }}"
+                           class="btn cruise-details-button">
+                            Pogledaj detalje <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="no-cruises">
+            <div class="no-cruises-icon">✦</div>
+            <h3>Trenutno nema pronađenih krstarenja</h3>
+            <p>
+                Pokušajte sa drugim kriterijumima pretrage
+                ili pogledajte sva dostupna putovanja.
+            </p>
+
+            <a href="{{ url_for('cruises') }}" class="btn">
+                Prikaži sva krstarenja →
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

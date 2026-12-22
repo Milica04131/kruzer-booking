@@ -4,7 +4,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from sqlalchemy.exc import IntegrityError
 from database import db
 from datetime import date
-from models import Putnik, Rezervacija, Ruta, Kruzer, Kabina, PutnikRezervacija
+from models import Putnik, Rezervacija, Ruta, Kruzer, Kabina, PutnikRezervacija, KruzerRuta, KruzerKabina
 
 app = Flask(__name__)
 
@@ -35,7 +35,42 @@ def index():
 # krstarenje
 @app.route("/cruises")
 def cruises():
-    return "Stranica za kruzer"
+    # kriterijumi za pretragu
+    destination = request.args.get("destination", "").strip()
+    date_from = request.args.get("date_from", "").strip()
+    date_to = request.args.get("date_to", "").strip()
+
+    # povezivanje kruzera i ruta
+    upit = (db.session.query(Kruzer, Ruta)
+            .join(KruzerRuta, Kruzer.id_kruzera == KruzerRuta.id_kruzera)
+            .join(Ruta, Ruta.id_rute == KruzerRuta.id_rute))
+
+    # pretraga po nazivu
+    if destination:
+        upit = upit.filter(Ruta.naziv_rute.ilike(f"%{destination}%"))
+
+    # filtriranje po datumu pocetka
+    if date_from:
+        try:
+            datum_od = date.fromisoformat(date_from)
+            upit = upit.filter(Ruta.datum_pocetka >= datum_od)
+        except ValueError:
+            flash("Unesi ispravan početni datum.", "error")
+            date_from = ""
+
+    if date_to:
+        try:
+            datum_do = date.fromisoformat(date_to)
+            upit = upit.filter(Ruta.datum_zavrsetka <= datum_do)
+        except ValueError:
+            flash("Unesi ispravan završni datum.", "error")
+            date_to = ""
+
+    # rezultat iz baze
+    krstarenja = upit.order_by(Ruta.datum_pocetka.asc()).all()
+
+    return render_template("cruises.html", krstarenja = krstarenja, destination = destination, date_from = date_from, date_to = date_to)
+
 
 # login
 @app.route("/login", methods = ["GET", "POST"])
@@ -154,7 +189,11 @@ def profile():
                    .all())
 
     return render_template("profile.html", putnik = putnik, rezervacije = rezervacije)
- 
+
+# rute 
+@app.route("/cruise-details/<int:id_rute>/<int:id_kruzera>")
+def cruise_details(id_rute, id_kruzera):
+    return "Detalji krstarenja uskoro!"
 
 # odjava
 @app.route("/logout")

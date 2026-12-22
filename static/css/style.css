@@ -878,3 +878,278 @@ a {
         gap: 15px 10px;
     }
 }
+
+/* krstarenje */
+
+.cruises-section {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    padding: 0 25px;
+}
+
+.cruises-heading {
+    margin-bottom: 30px;
+}
+
+.cruises-heading h1 {
+    font-size: 36px;
+    letter-spacing: -1.3px;
+    margin: 9px 0;
+}
+
+.cruises-heading h1 span {
+    color: var(--gold);
+}
+
+.cruises-heading p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.cruise-search-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 50px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.025);
+}
+
+.cruise-search-form {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+.cruise-search-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.cruise-search-form label {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cruise-search-form input {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 13px;
+    background: white;
+    color: var(--black);
+}
+
+.cruise-search-form input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.cruise-search-button {
+    height: 46px;
+    white-space: nowrap;
+}
+
+.cruise-search-button span,
+.cruise-details-button span {
+    margin-left: 7px;
+}
+
+.cruises-results-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.cruises-results-heading h2 {
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+.results-count {
+    color: var(--text);
+    font-size: 13px;
+    padding-bottom: 5px;
+}
+
+.cruises-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.cruise-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-width: 0;
+}
+
+.cruise-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.07);
+}
+
+.cruise-image-placeholder {
+    height: 175px;
+    background: linear-gradient(135deg, #e8e3d8, #c9c1b1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #655c4d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.cruise-image-icon {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.cruise-card-content {
+    padding: 21px;
+}
+
+.cruise-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+}
+
+.cruise-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.cruise-capacity {
+    color: var(--text);
+    font-size: 11px;
+}
+
+.cruise-card-content h3 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 5px;
+}
+
+.cruise-ship-name {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.cruise-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 18px 0;
+}
+
+.cruise-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 10px;
+    margin-bottom: 22px;
+}
+
+.cruise-info-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cruise-info-grid span {
+    color: #888;
+    font-size: 11px;
+}
+
+.cruise-info-grid strong {
+    font-size: 13px;
+}
+
+.cruise-details-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.no-cruises {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.no-cruises-icon {
+    color: var(--gold);
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.no-cruises h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.no-cruises p {
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 950px) {
+    .cruises-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cruise-search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .cruises-section {
+        margin-top: 35px;
+        padding: 0 15px;
+    }
+
+    .cruises-heading h1 {
+        font-size: 28px;
+    }
+
+    .cruise-search-card {
+        padding: 18px;
+        margin-bottom: 35px;
+    }
+
+    .cruise-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .cruise-search-button {
+        width: 100%;
+    }
+
+    .cruises-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cruises-results-heading h2 {
+        font-size: 21px;
+    }
+}
