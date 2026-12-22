@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Početna | Kruzer Booking{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div class="welcome-content">
+        <span class="eyebrow">OTKRIJTE SVET SA NAMA</span>
+
+        <h1>Vaše sledeće putovanje<br>
+            počinje <span>ovde.</span>
+        </h1>
+
+        <p>
+            Istražite različite destinacije, pronađite idealno krstarenje
+            i rezervišite svoje mesto na brodu.
+        </p>
+    </div>
+</section>
+
+<section class="search-section">
+    <div class="search-card">
+
+        <div class="search-heading">
+            <div>
+                <span class="section-label">PLANIRAJTE PUTOVANJE</span>
+                <h2>Pronađite svoje krstarenje</h2>
+            </div>
+            <span class="search-icon">✦</span>
+        </div>
+
+        <form action="{{ url_for('cruises') }}" method="GET" class="search-form">
+
+            <div class="form-group">
+                <label for="destination">Destinacija</label>
+                <input
+                    type="text"
+                    id="destination"
+                    name="destination"
+                    placeholder="Gde želite da putujete?"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="date_from">Datum polaska od</label>
+                <input
+                    type="date"
+                    id="date_from"
+                    name="date_from"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="date_to">Datum polaska do</label>
+                <input
+                    type="date"
+                    id="date_to"
+                    name="date_to"
+                >
+            </div>
+
+            <button type="submit" class="btn search-button">
+                Pretraži
+                <span>→</span>
+            </button>
+
+        </form>
+    </div>
+</section>
+
+<section class="benefits-section">
+
+    <div class="section-heading">
+        <span class="section-label">JEDNOSTAVNO DO REZERVACIJE</span>
+        <h2>Vaše putovanje u tri koraka</h2>
+        <p>
+            Sve što vam je potrebno za organizaciju nezaboravnog krstarenja
+            nalazi se na jednom mestu.
+        </p>
+    </div>
+
+    <div class="benefits-grid">
+
+        <div class="benefit-card">
+            <div class="benefit-number">01</div>
+            <h3>Izaberite krstarenje</h3>
+            <p>
+                Pretražite dostupne kruzere i pronađite rutu
+                koja odgovara vašim planovima.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="benefit-number">02</div>
+            <h3>Odaberite kabinu</h3>
+            <p>
+                Pogledajte dostupne kabine i izaberite
+                smeštaj koji vam najviše odgovara.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="benefit-number">03</div>
+            <h3>Rezervišite putovanje</h3>
+            <p>
+                Potvrdite svoju rezervaciju i pratite
+                sve informacije kroz korisnički profil.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="bottom-banner">
+    <div>
+        <span class="section-label">VREME JE ZA NOVU AVANTURU</span>
+        <h2>More vas čeka.</h2>
+        <p>Pronađite krstarenje koje će postati vaša sledeća uspomena.</p>
+    </div>
+
+    <a href="{{ url_for('cruises') }}" class="btn">
+        Pogledaj krstarenja →
+    </a>
+</section>
+
+{% endblock %}

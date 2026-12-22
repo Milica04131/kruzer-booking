@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Kruzer Booking{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+
+            <a href="{{ url_for('index') }}" class="logo">
+                KRUZER <span>BOOKING</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="{{ url_for('index') }}">Početna</a>
+                <a href="{{ url_for('cruises') }}">Krstarenja</a>
+
+                {% if session.get('putnik_id') %}
+                    <a href="{{ url_for('profile') }}">Moj profil</a>
+                    <a href="{{ url_for('logout') }}" class="nav-login">Odjava</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="nav-login">Prijava</a>
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="{{ url_for('index') }}" class="logo footer-logo">
+                KRUZER <span>BOOKING</span>
+            </a>
+
+            <p>Otkrijte svet uz nezaboravna krstarenja.</p>
+
+            <small>© 2026 Kruzer Booking. Sva prava zadržana.</small>
+        </div>
+    </footer>
+
+</body>
+</html>
