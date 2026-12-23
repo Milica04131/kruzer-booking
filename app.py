@@ -336,6 +336,64 @@ def cancel_reservation(id_rezervacije):
 
     return redirect(url_for("profile"))
 
+
+# brisanje profila
+@app.route("/delete-profile", methods = ["POST"])
+def delete_profile():
+    # provera da li je korisnik prijavljen
+    if "putnik_id" not in session:
+        flash("Prijavite se da biste obrisali profil.", "error")
+        return redirect(url_for("login"))
+
+    putnik_id = session["putnik_id"]
+
+    # trazimo korisnika
+    putnik = db.session.get(Putnik, putnik_id)
+
+    if not putnik:
+        session.clear()
+        flash("Korisnik nije pronađen.", "error")
+        return redirect(url_for("index"))
+
+    try:
+        # trazimo sve veze korisnika sa rezervacijama
+        veze = PutnikRezervacija.query.filter_by(id_putnika = putnik_id).all()
+
+        for veza in veze:
+            id_rezervacije = veza.id_rezervacije
+
+            # brisemo vezu korisnika sa rezervacijom
+            db.session.delete(veza)
+            db.session.flush()
+
+            # proveravamo da li rezervacija pripada i nekom drugom korisniku
+            druge_veze = PutnikRezervacija.query.filter_by(id_rezervacije = id_rezervacije).first()
+
+            # ako nema drugih korisnika, brisemo i rezervaciju
+            if not druge_veze:
+                rezervacija = db.session.get(
+                    Rezervacija, id_rezervacije
+                )
+
+                if rezervacija:
+                    db.session.delete(rezervacija)
+
+        # brisemo profil korisnika
+        db.session.delete(putnik)
+        db.session.commit()
+
+        # odjava korisnika
+        session.clear()
+
+        flash("Vaš profil je uspešno obrisan.", "success")
+        return redirect(url_for("index"))
+
+    except Exception:
+        db.session.rollback()
+        flash("Došlo je do greške prilikom brisanja profila.", "error")
+        return redirect(url_for("profile"))
+
+
 # odjava
 @app.route("/logout")
 def logout():

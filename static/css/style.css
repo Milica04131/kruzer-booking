@@ -1603,3 +1603,24 @@ a {
     font-size: 13px;
     font-weight: 600;
 }
+
+/* BRISANJE PROFILA */
+
+.delete-profile-button {
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: transparent;
+    border: 1px solid #B94B4B;
+    border-radius: 6px;
+    color: #B94B4B;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.delete-profile-button:hover {
+    background: #B94B4B;
+    color: #FFFFFF;
+}

@@ -50,6 +50,17 @@
 
             </div>
 
+            <!-- BRISANJE PROFILA -->
+            <form
+                method="POST"
+                action="{{ url_for('delete_profile') }}"
+                onsubmit="return confirm('Da li ste sigurni da želite trajno da obrišete svoj profil? Ova radnja se ne može poništiti.');"
+            >
+                <button type="submit" class="delete-profile-button">
+                    Obriši profil
+                </button>
+            </form>
+
         </div>
 
         <!-- REZERVACIJE -->
